@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  
+  --color-gold: #D4AF37;
+  --color-gold-light: #F1E5AC;
+  --color-charcoal: #121212;
+  --color-bone: #F5F5F0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-charcoal text-bone font-sans antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-charcoal;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold/20 rounded-full hover:bg-gold/40 transition-colors;
+  }
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-sm border border-white/10;
+}
+
+.gold-gradient {
+  @apply bg-gradient-to-br from-gold to-gold-light;
+}
+
+.text-gold-gradient {
+  @apply bg-gradient-to-br from-gold to-gold-light bg-clip-text text-transparent;
+}
+
+.reveal-text {
+  @apply overflow-hidden;
+}
+
+.reveal-text span {
+  @apply inline-block;
+}
